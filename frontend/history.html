@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Analysis History — ContractIQ</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="app-shell">
+  <nav class="sidebar" id="sidebar"></nav>
+
+  <main class="main">
+    <div class="page-header">
+      <div>
+        <div class="eyebrow">Archive</div>
+        <h1>Analysis history</h1>
+        <div class="sub">Every contract you've uploaded, with its latest risk &amp; trust score.</div>
+      </div>
+      <a href="upload.html" class="btn btn-gold">+ Analyze a new contract</a>
+    </div>
+
+    <div class="card" id="historyContainer" style="padding:8px;">
+      <div class="empty-state" id="loadingState">Loading contracts…</div>
+    </div>
+  </main>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/history.js"></script>
+</body>
+</html>

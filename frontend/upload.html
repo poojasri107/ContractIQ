@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Upload Contract — ContractIQ</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="app-shell">
+  <nav class="sidebar" id="sidebar"></nav>
+
+  <main class="main">
+    <div class="page-header">
+      <div>
+        <div class="eyebrow">New Analysis</div>
+        <h1>Upload a contract</h1>
+        <div class="sub">PDF only. Text is extracted locally, then analyzed by Llama 3.3.</div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <div class="dropzone" id="dropzone">
+          <div class="icon">&#128196;</div>
+          <h3 id="dzTitle">Drop your PDF here</h3>
+          <p class="hint">or click to browse — max 15MB</p>
+          <input type="file" id="fileInput" accept="application/pdf" />
+        </div>
+
+        <div class="card hidden" id="progressCard" style="margin-top:18px;">
+          <div id="fileNameLabel" style="font-weight:600; margin-bottom:10px;"></div>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          <div class="step-list" id="stepList">
+            <div class="step-item" data-step="upload"><span class="dot"></span> Uploading &amp; extracting PDF text</div>
+            <div class="step-item" data-step="analyze"><span class="dot"></span> Running AI risk analysis</div>
+            <div class="step-item" data-step="score"><span class="dot"></span> Calculating Contract Trust Score</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom:10px;">What you'll get</h3>
+        <ul style="display:flex; flex-direction:column; gap:10px; font-size:13.5px; color:var(--text-muted);">
+          <li>&#8226; Plain-English contract summary</li>
+          <li>&#8226; High / Medium / Low overall risk rating</li>
+          <li>&#8226; Clause-by-clause risk breakdown</li>
+          <li>&#8226; Missing-clause detection</li>
+          <li>&#8226; Negotiation suggestions</li>
+          <li>&#8226; A 0–100 Contract Trust Score with reasons</li>
+          <li>&#8226; A contract-only AI chat assistant</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/upload.js"></script>
+</body>
+</html>

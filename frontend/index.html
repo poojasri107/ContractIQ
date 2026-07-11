@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ContractIQ — AI Contract Risk Analyzer</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="auth-shell">
+
+  <!-- Left visual panel -->
+  <div class="auth-visual">
+    <div class="brand-mark"><span class="dot"></span> ContractIQ</div>
+    <div>
+      <h1>Read every contract like a risk analyst.</h1>
+      <p class="lede">
+        Upload any PDF contract and get an instant AI-powered summary, clause-by-clause
+        risk breakdown, missing-clause detection, and negotiation guidance — grounded
+        entirely in your document.
+      </p>
+
+      <div class="trust-preview">
+        <div class="trust-seal small" style="--pct:78; --seal-color:#B3862C;">
+          <div class="seal-inner">
+            <div class="seal-score" style="color:#fff;">78</div>
+          </div>
+        </div>
+        <div>
+          <small>Contract Trust Score</small>
+          <p style="margin:2px 0 0 0; color:#fff; font-size:14px;">Fairness, risk &amp; completeness — in one number.</p>
+        </div>
+      </div>
+    </div>
+    <p style="color:rgba(255,255,255,0.4); font-size:12.5px;">Powered by Llama 3.3 on Groq</p>
+  </div>
+
+  <!-- Right auth panel -->
+  <div class="auth-panel">
+    <div class="auth-card">
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabLogin">Log in</button>
+        <button class="auth-tab" id="tabRegister">Create account</button>
+      </div>
+
+      <div class="form-error" id="formError"></div>
+
+      <!-- Login form -->
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginEmail">Email</label>
+          <input type="email" id="loginEmail" placeholder="you@company.com" required />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" placeholder="••••••••" required />
+        </div>
+        <button type="submit" class="btn btn-primary" id="loginBtn">Log in</button>
+        <p class="form-note">New here? Click "Create account" above.</p>
+      </form>
+
+      <!-- Register form -->
+      <form id="registerForm" style="display:none;">
+        <div class="form-group">
+          <label for="regName">Full name</label>
+          <input type="text" id="regName" placeholder="Jordan Blake" required />
+        </div>
+        <div class="form-group">
+          <label for="regEmail">Email</label>
+          <input type="email" id="regEmail" placeholder="you@company.com" required />
+        </div>
+        <div class="form-group">
+          <label for="regPassword">Password</label>
+          <input type="password" id="regPassword" placeholder="At least 6 characters" required />
+        </div>
+        <button type="submit" class="btn btn-primary" id="registerBtn">Create account</button>
+        <p class="form-note">Already have an account? Click "Log in" above.</p>
+      </form>
+
+    </div>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

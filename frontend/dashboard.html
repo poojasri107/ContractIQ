@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dashboard — ContractIQ</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="app-shell">
+  <nav class="sidebar" id="sidebar"></nav>
+
+  <main class="main">
+    <div class="page-header">
+      <div>
+        <div class="eyebrow">Overview</div>
+        <h1>Dashboard</h1>
+        <div class="sub">Your contract portfolio at a glance.</div>
+      </div>
+      <a href="upload.html" class="btn btn-gold">+ Analyze a new contract</a>
+    </div>
+
+    <div class="stat-grid" id="statGrid">
+      <!-- filled by dashboard.js -->
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <h3 style="margin-bottom:16px;">Recent contracts</h3>
+        <div id="recentList"></div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom:16px;">Risk breakdown</h3>
+        <div id="riskBreakdown"></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

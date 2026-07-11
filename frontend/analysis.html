@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Contract Analysis — ContractIQ</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="app-shell">
+  <nav class="sidebar" id="sidebar"></nav>
+
+  <main class="main">
+    <div class="page-header">
+      <div>
+        <div class="eyebrow">Analysis</div>
+        <h1 id="contractName">Loading contract…</h1>
+        <div class="sub" id="contractMeta"></div>
+      </div>
+      <button class="btn btn-danger btn-sm" id="deleteBtn">Delete contract</button>
+    </div>
+
+    <div id="loadingState" class="empty-state">
+      <div class="icon">&#9203;</div>
+      Loading analysis…
+    </div>
+
+    <div id="notAnalyzedState" class="empty-state hidden">
+      <div class="icon">&#128203;</div>
+      <p>This contract hasn't been analyzed yet.</p>
+      <button class="btn btn-gold" id="runAnalysisBtn">Run AI Analysis</button>
+    </div>
+
+    <div id="content" class="hidden">
+
+      <div class="two-col" style="margin-bottom:24px;">
+        <!-- Left: Trust score + summary -->
+        <div class="card">
+          <div style="display:flex; gap:22px; align-items:center; flex-wrap:wrap;">
+            <div class="trust-seal" id="trustSeal">
+              <div class="seal-inner">
+                <div class="seal-score" id="trustScoreValue">–</div>
+                <div class="seal-label">Trust Score</div>
+              </div>
+            </div>
+            <div style="flex:1; min-width:220px;">
+              <div style="display:flex; gap:10px; align-items:center; margin-bottom:8px;">
+                <span class="badge" id="riskBadge">–</span>
+                <span class="chip" id="contractTypeChip"></span>
+                <span class="chip" id="trustLabelChip"></span>
+              </div>
+              <p id="riskReason" style="color:var(--text-muted); font-size:13.5px;"></p>
+            </div>
+          </div>
+
+          <div class="section-title">Summary</div>
+          <p id="summaryText"></p>
+
+          <div class="section-title">Key parties</div>
+          <div class="chip-row" id="partiesChips"></div>
+        </div>
+
+        <!-- Right: Trust reasons + suggestions -->
+        <div class="card">
+          <h3 style="margin-bottom:12px;">Trust Score breakdown</h3>
+          <div class="section-title">Why this score</div>
+          <ul id="trustReasons" style="display:flex; flex-direction:column; gap:8px; font-size:13.5px; color:var(--text);"></ul>
+          <div class="section-title">How to improve it</div>
+          <ul id="trustSuggestions" style="display:flex; flex-direction:column; gap:8px; font-size:13.5px; color:var(--text);"></ul>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <div class="card" style="margin-bottom:20px;">
+            <h3 style="margin-bottom:12px;">Important clauses</h3>
+            <div id="importantClauses"></div>
+          </div>
+
+          <div class="card" style="margin-bottom:20px;">
+            <h3 style="margin-bottom:12px;">Missing clauses</h3>
+            <div id="missingClauses"></div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-bottom:12px;">Negotiation suggestions</h3>
+            <div id="negotiationSuggestions"></div>
+          </div>
+        </div>
+
+        <!-- Chat -->
+        <div class="card">
+          <h3 style="margin-bottom:4px;">Ask ContractIQ</h3>
+          <p style="color:var(--text-muted); font-size:12.5px; margin-bottom:12px;">Answers are grounded only in this contract.</p>
+          <div class="chat-panel">
+            <div class="chat-messages" id="chatMessages">
+              <div class="chat-empty" id="chatEmpty">Ask something like "What is the termination notice period?"</div>
+            </div>
+            <div class="chat-input-row">
+              <input type="text" id="chatInput" placeholder="Type your question…" />
+              <button class="btn btn-gold" id="chatSendBtn">Send</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/analysis.js"></script>
+</body>
+</html>
